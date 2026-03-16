@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGE Immobilier — Bâtisseurs de votre avenir</title>
+  <meta name="description" content="CGE Immobilier, leader de la promotion immobilière en Afrique de l'Ouest. Villas, appartements et programmes neufs à Ouagadougou, Burkina Faso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════════════════ -->
+<nav id="navbar" style="background:transparent;padding:0">
+  <div style="max-width:1400px;margin:0 auto;padding:0 2rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:72px">
+
+      <!-- Logo -->
+      <a href="#hero" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,#C9A227,#A07C10);border-radius:10px;display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:white;line-height:1">CGE</div>
+          <div style="font-size:0.62rem;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase">Immobilier</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div style="display:flex;align-items:center;gap:2rem" class="desktop-nav">
+        <a class="nav-link active" data-section="hero" href="#">Accueil</a>
+        <a class="nav-link" data-section="properties" href="#">Logements</a>
+        <a class="nav-link" data-section="programs" href="#">Programmes</a>
+        <a class="nav-link" data-section="about" href="#">À propos</a>
+        <a class="nav-link" data-section="simulator" href="#">Simulateur</a>
+        <a class="nav-link" data-section="contact" href="#">Contact</a>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;align-items:center;gap:1rem">
+        <!-- Favorites -->
+        <button onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})"
+          style="position:relative;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="fav-count" style="position:absolute;top:-4px;right:-4px;background:#EF4444;color:white;font-size:0.65rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center">0</span>
+        </button>
+        <!-- CTA -->
+        <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;"
+          class="btn-primary" style="padding:0.6rem 1.25rem;font-size:0.8rem;border-radius:10px;display:none" id="nav-cta">
+          Nous contacter
+        </a>
+        <!-- Hamburger -->
+        <button id="hamburger" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;display:flex">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden" style="padding:1rem 2rem 1.5rem">
+    <div style="display:flex;flex-direction:column;gap:0.5rem">
+      <a class="nav-link" data-section="hero" href="#" style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">Accueil</a>
+      <a class="nav-link" data-section="properties" href="#" style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">Logements</a>
+      <a class="nav-link" data-section="programs" href="#" style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">Programmes</a>
+      <a class="nav-link" data-section="about" href="#" style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">À propos</a>
+      <a class="nav-link" data-section="simulator" href="#" style="padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.06)">Simulateur</a>
+      <a class="nav-link" data-section="contact" href="#" style="padding:0.75rem 0">Contact</a>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:1rem;justify-content:center"
+      onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      Prendre rendez-vous
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section id="hero" style="padding:0">
+  <div class="hero-bg-animation"></div>
+  <div class="hero-grid"></div>
+
+  <div style="position:relative;z-index:10;max-width:1400px;margin:0 auto;padding:8rem 2rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+
+    <!-- Left: Text -->
+    <div>
+      <div class="section-badge animate-fade-up">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Leader Immobilier en Afrique de l'Ouest
+      </div>
+      <h1 id="hero-title" class="section-title animate-fade-up delay-1" style="font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:1.25rem">
+        Votre maison de rêve vous attend
+      </h1>
+      <p id="hero-subtitle" class="animate-fade-up delay-2" style="color:var(--text-light);font-size:1rem;line-height:1.75;margin-bottom:2rem;max-width:500px">
+        Plus de 10 000 familles ont fait confiance à CGE Immobilier depuis 30 ans en Afrique de l'Ouest.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem" class="animate-fade-up delay-3">
+        <button class="btn-primary animate-pulse-gold" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Voir les biens
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">
+          Nos programmes
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <!-- Micro Stats -->
+      <div style="display:flex;gap:2rem;flex-wrap:wrap" class="animate-fade-up delay-4">
+        <div class="hero-stat-card">
+          <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold)">10K+</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Familles logées</div>
+        </div>
+        <div class="hero-stat-card">
+          <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold)">30+</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Ans d'expérience</div>
+        </div>
+        <div class="hero-stat-card">
+          <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold)">3</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Agences à OUA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Image Gallery -->
+    <div class="hero-right" style="position:relative;display:flex;flex-direction:column;gap:1rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="hero-image-card animate-float" style="animation-delay:0s">
+          <img src="https://medias.consortium-immobilier.fr/photos_immo_formats/451_339/163433/163433035_1.jpg?1722441899" alt="Villa Lotus" style="width:100%;height:200px;object-fit:cover">
+        </div>
+        <div class="hero-image-card animate-float" style="animation-delay:0.5s;margin-top:2rem">
+          <img src="https://medias.consortium-immobilier.fr/photos_immo_formats/451_339/163432/163432941_1.jpg?1722440707" alt="Villa Papyrus" style="width:100%;height:200px;object-fit:cover">
+        </div>
+      </div>
+      <div class="hero-image-card animate-float" style="animation-delay:1s">
+        <img src="https://medias.consortium-immobilier.fr/photos_immo_formats/451_339/163406/163406680_1.jpg?1722442365" alt="Villa Vanille" style="width:100%;height:160px;object-fit:cover">
+      </div>
+      <!-- Floating badge -->
+      <div style="position:absolute;top:1rem;left:-1.5rem;background:var(--dark-card);border:1px solid rgba(201,162,39,0.3);border-radius:14px;padding:0.75rem 1rem;box-shadow:0 20px 40px rgba(0,0,0,0.4);min-width:160px">
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.25rem">Nouveau bien</div>
+        <div style="font-weight:700;font-size:0.9rem;color:var(--gold)">Villa Lotus F4</div>
+        <div style="font-size:0.75rem;color:var(--text-light)">61 400 000 XOF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Navigation Dots -->
+  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;align-items:center;z-index:10" id="hero-dots"></div>
+</section>
+
+<!-- Search Bar -->
+<div style="background:rgba(15,25,35,0.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:1.5rem 2rem">
+  <div style="max-width:1400px;margin:0 auto">
+    <form id="search-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:1rem;align-items:end;flex-wrap:wrap">
+        <div class="search-input-group">
+          <label style="display:block;font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">Type de bien</label>
+          <select class="search-select" id="search-type">
+            <option value="all">Tous les types</option>
+            <option value="neuf">Neuf</option>
+            <option value="maison">Occasion</option>
+          </select>
+        </div>
+        <div class="search-input-group">
+          <label style="display:block;font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">Ville / Quartier</label>
+          <input class="search-input" type="text" id="search-city" placeholder="Ex: Ouagadougou, Yennenga...">
+        </div>
+        <div class="search-input-group">
+          <label style="display:block;font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">
+            Budget max : <span id="price-label" style="color:var(--gold)">Illimité</span>
+          </label>
+          <input type="range" id="price-range" min="10000000" max="100000000" step="1000000" value="100000000">
+        </div>
+        <div class="search-input-group">
+          <label style="display:block;font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">Pièces min.</label>
+          <select class="search-select" id="search-rooms" style="min-width:120px">
+            <option value="0">Toutes</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Rechercher
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROPERTIES
+═══════════════════════════════════════════════════════════ -->
+<section id="properties" style="padding:6rem 2rem;max-width:1400px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem">
+    <div>
+      <div class="section-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Notre catalogue
+      </div>
+      <h2 class="section-title">Nos <span>logements</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-muted);font-size:0.875rem;margin-top:0.5rem">
+        <span id="properties-count" style="color:var(--gold);font-weight:600">6 biens</span> disponibles à la vente
+      </p>
+    </div>
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">Tous</button>
+      <button class="filter-tab" data-filter="neuf">Neuf</button>
+      <button class="filter-tab" data-filter="maison">Occasion</button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="properties-grid" id="properties-grid">
+    <!-- Rendered by JS -->
+  </div>
+
+  <!-- Load More -->
+  <div style="text-align:center;margin-top:3rem">
+    <button id="load-more-btn" class="btn-outline" style="display:none">
+      Voir plus
+    </button>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS
+═══════════════════════════════════════════════════════════ -->
+<section id="stats-section" style="padding:5rem 2rem;background:linear-gradient(135deg,rgba(201,162,39,0.05),transparent)">
+  <div style="max-width:1400px;margin:0 auto">
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROGRAMS
+═══════════════════════════════════════════════════════════ -->
+<section id="programs" style="padding:6rem 2rem;max-width:1400px;margin:0 auto">
+  <div style="text-align:center;margin-bottom:3.5rem">
+    <div class="section-badge" style="margin:0 auto 1rem">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Nos développements
+    </div>
+    <h2 class="section-title">Programmes <span>immobiliers</span></h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+    <p style="color:var(--text-muted);max-width:550px;margin:0 auto;font-size:0.9rem;line-height:1.7">
+      Découvrez nos grands projets résidentiels conçus pour offrir un cadre de vie moderne et sécurisé à Ouagadougou et en Afrique de l'Ouest.
+    </p>
+  </div>
+  <div class="programs-grid" id="programs-grid"></div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT / VALUES
+═══════════════════════════════════════════════════════════ -->
+<section id="about" style="padding:6rem 2rem">
+  <div style="max-width:1400px;margin:0 auto">
+
+    <!-- Group Presentation -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:6rem">
+      <div>
+        <div class="section-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Notre histoire
+        </div>
+        <h2 class="section-title">Le Groupe <span>CGE</span></h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-light);line-height:1.8;margin-bottom:1.25rem;font-size:0.9rem">
+          Le <strong style="color:white">Groupe CGE</strong> (Compagnie Générale des Entreprises) existe depuis <strong style="color:var(--gold)">1996</strong> et évolue principalement dans le BTP, la Promotion Immobilière et la distribution de matériaux de construction.
+        </p>
+        <p style="color:var(--text-light);line-height:1.8;margin-bottom:1.25rem;font-size:0.9rem">
+          Depuis 2013, <strong style="color:white">CGE Immobilier</strong> a accompagné plus de <strong style="color:var(--gold)">10 000 familles</strong> dans l'une des plus grandes décisions de leur vie : la construction de leur maison.
+        </p>
+        <p style="color:var(--text-light);line-height:1.8;margin-bottom:2rem;font-size:0.9rem">
+          Actif au <strong style="color:white">Burkina Faso</strong> et en <strong style="color:white">Côte d'Ivoire</strong>, CGE Immobilier est une entreprise novatrice, professionnelle et dynamique, certifiée <strong style="color:var(--gold)">ISO 9001</strong>.
+        </p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Nous contacter
+          </button>
+          <button class="btn-outline" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">
+            Nos programmes
+          </button>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div style="border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+          <img src="https://www.cgeimmobilier.com/assets/images/img_agence.jpg?1683012775" alt="CGE Immobilier" style="width:100%;height:420px;object-fit:cover">
+        </div>
+        <!-- ISO badge -->
+        <div style="position:absolute;bottom:-1.5rem;right:-1.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:16px;padding:1.25rem;text-align:center;min-width:120px;box-shadow:0 10px 30px rgba(201,162,39,0.3)">
+          <div style="font-weight:800;font-size:1.1rem;color:var(--dark)">ISO</div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--dark)">9001</div>
+          <div style="font-size:0.65rem;color:rgba(15,25,35,0.7);font-weight:600">Certifié</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="section-badge" style="margin:0 auto 1rem">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Ce qui nous guide
+      </div>
+      <h2 class="section-title">Nos <span>valeurs</span></h2>
+      <div class="section-divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="values-grid" id="values-grid"></div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SIMULATOR
+═══════════════════════════════════════════════════════════ -->
+<section id="simulator" style="padding:6rem 2rem;background:linear-gradient(135deg,rgba(201,162,39,0.04),transparent)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem">
+      <div class="section-badge" style="margin:0 auto 1rem">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Outil financier
+      </div>
+      <h2 class="section-title">Simulateur de <span>financement</span></h2>
+      <div class="section-divider" style="margin:1rem auto"></div>
+      <p style="color:var(--text-muted);max-width:500px;margin:0 auto;font-size:0.9rem">
+        Calculez vos mensualités de prêt immobilier en quelques secondes et planifiez votre investissement sereinement.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+      <!-- Inputs -->
+      <div class="simulator-card reveal">
+        <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem">
+          <span style="width:28px;height:28px;background:rgba(201,162,39,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:0.85rem">1</span>
+          Vos paramètres
+        </h3>
+        <form id="simulator-form">
+          <div class="sim-input-group">
+            <label class="sim-label">Prix du bien (XOF)</label>
+            <input class="sim-input" type="number" id="sim-price" value="40000000" min="5000000" step="500000" placeholder="Ex: 40 000 000">
+          </div>
+          <div class="sim-input-group">
+            <label class="sim-label">Apport personnel (XOF)</label>
+            <input class="sim-input" type="number" id="sim-apport" value="8000000" min="0" step="500000" placeholder="Ex: 8 000 000">
+          </div>
+          <!-- Apport bar -->
+          <div style="margin-bottom:1.25rem">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem">
+              <span>Apport</span><span>Emprunt</span>
+            </div>
+            <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--dark-border)">
+              <div id="sim-apport-bar" style="background:var(--gold);border-radius:4px 0 0 4px;transition:width 0.4s ease;width:20%"></div>
+              <div id="sim-loan-bar" style="background:rgba(59,130,246,0.5);transition:width 0.4s ease;width:80%"></div>
+            </div>
+          </div>
+          <div class="sim-input-group">
+            <label class="sim-label">Taux d'intérêt annuel (%)</label>
+            <input class="sim-input" type="number" id="sim-rate" value="7" min="1" max="20" step="0.1" placeholder="Ex: 7">
+          </div>
+          <div class="sim-input-group" style="margin-bottom:0">
+            <label class="sim-label">Durée du prêt (années)</label>
+            <select class="sim-input" id="sim-duration">
+              <option value="5">5 ans</option>
+              <option value="10">10 ans</option>
+              <option value="15">15 ans</option>
+              <option value="20" selected>20 ans</option>
+              <option value="25">25 ans</option>
+              <option value="30">30 ans</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <div class="sim-result">
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem">Mensualité estimée</div>
+          <div class="sim-result-value" id="sim-result-monthly">—</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem">/ mois</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="simulator-card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">Capital emprunté</div>
+            <div style="font-weight:700;font-size:1rem;color:var(--info)" id="sim-result-principal">—</div>
+          </div>
+          <div class="simulator-card" style="padding:1.25rem;text-align:center">
+            <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.4rem">Intérêts totaux</div>
+            <div style="font-weight:700;font-size:1rem;color:#F59E0B" id="sim-result-interest">—</div>
+          </div>
+        </div>
+        <div class="simulator-card" style="padding:1.25rem">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.3rem">Coût total du crédit</div>
+              <div style="font-weight:700;font-size:1.1rem;color:white" id="sim-result-total">—</div>
+            </div>
+            <div style="background:rgba(201,162,39,0.15);border-radius:10px;padding:0.5rem 0.75rem;font-size:0.75rem;font-weight:600;color:var(--gold)">TOTAL</div>
+          </div>
+        </div>
+        <div style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:12px;padding:1rem;font-size:0.8rem;color:rgba(255,255,255,0.7);line-height:1.6">
+          💡 <strong style="color:white">Simulation indicative.</strong> Pour un accompagnement personnalisé et des conditions de financement adaptées à votre situation, contactez nos conseillers.
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="justify-content:center">
+          Parler à un conseiller
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<section id="testimonials" style="padding:6rem 2rem;max-width:1400px;margin:0 auto">
+  <div style="text-align:center;margin-bottom:3.5rem">
+    <div class="section-badge" style="margin:0 auto 1rem">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Ils nous font confiance
+    </div>
+    <h2 class="section-title">Témoignages <span>clients</span></h2>
+    <div class="section-divider" style="margin:1rem auto"></div>
+  </div>
+  <div class="testimonials-grid" id="testimonials-grid"></div>
+</section>
+
+<div class="section-separator"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════════════════════ -->
+<section id="contact" style="padding:6rem 2rem;background:linear-gradient(135deg,rgba(201,162,39,0.04),transparent)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:4rem">
+      <div class="section-badge" style="margin:0 auto 1rem">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+        Parlons de votre projet
+      </div>
+      <h2 class="section-title">Contactez-<span>nous</span></h2>
+      <div class="section-divider" style="margin:1rem auto"></div>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Info -->
+      <div>
+        <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:2rem">Nos agences</h3>
+
+        <!-- Agency Card -->
+        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2.5rem">
+          <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:40px;height:40px;background:rgba(201,162,39,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Agence Principale</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Avenue KWAME N'KRUMAH<br>01BP1337 Ouagadougou</div>
+              <a href="tel:+22625300015" style="color:var(--gold);font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.5rem">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+                +226 25 30 00 15
+              </a>
+            </div>
+          </div>
+
+          <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:40px;height:40px;background:rgba(201,162,39,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Agence Sud</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Blvd de l'Insurrection Populaire<br>01BP1337 Ouagadougou</div>
+              <a href="tel:+22625656486" style="color:var(--gold);font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.5rem">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+                +226 25 65 64 86
+              </a>
+            </div>
+          </div>
+
+          <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:40px;height:40px;background:rgba(201,162,39,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Agence Est</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Route de Fada, face à SONACOF<br>01BP1337 Ouagadougou</div>
+              <a href="tel:+22625656484" style="color:var(--gold);font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.5rem">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+                +226 25 65 64 84
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div style="background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;padding:1.25rem;margin-bottom:2rem">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Horaires d'ouverture
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.83rem;color:var(--text-light)">
+            <div style="display:flex;justify-content:space-between"><span>Lundi – Vendredi</span><span style="color:var(--gold);font-weight:600">8h – 17h30</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Samedi</span><span style="color:var(--gold);font-weight:600">8h – 13h</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Dimanche</span><span style="color:var(--text-muted)">Fermé</span></div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">Suivez-nous sur les réseaux</div>
+          <div style="display:flex;gap:0.5rem">
+            <a href="https://web.facebook.com/cgeimmobilier" target="_blank" class="social-btn" title="Facebook">f</a>
+            <a href="https://x.com/info_cgeimmob" target="_blank" class="social-btn" title="Twitter/X">𝕏</a>
+            <a href="https://www.instagram.com/cgeimmobilier/" target="_blank" class="social-btn" title="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@cgeimmobilier8106" target="_blank" class="social-btn" title="YouTube">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.07 12 20.07 12 20.07s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/cgeimmobilier" target="_blank" class="social-btn" title="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <div class="simulator-card">
+          <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:1.75rem">Envoyez-nous un message</h3>
+          <form id="contact-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+              <div>
+                <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Prénom</label>
+                <input class="contact-input" type="text" placeholder="Aminata" required>
+              </div>
+              <div>
+                <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Nom</label>
+                <input class="contact-input" type="text" placeholder="Traoré" required>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem">
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Email</label>
+              <input class="contact-input" type="email" placeholder="exemple@email.com" required>
+            </div>
+            <div style="margin-bottom:1rem">
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Téléphone</label>
+              <input class="contact-input" type="tel" placeholder="+226 XX XX XX XX">
+            </div>
+            <div style="margin-bottom:1rem">
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Objet</label>
+              <select class="contact-input">
+                <option value="">Sélectionner...</option>
+                <option>Information sur un bien</option>
+                <option>Demande de visite</option>
+                <option>Financement & crédit</option>
+                <option>Partenariat</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem">Message</label>
+              <textarea class="contact-input" id="contact-message" placeholder="Décrivez votre projet ou posez votre question..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Envoyer le message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer style="padding:4rem 2rem 2rem">
+  <div style="max-width:1400px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;flex-wrap:wrap">
+
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem">
+          <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:10px;display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700">CGE Immobilier</div>
+            <div style="font-size:0.65rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">Bâtisseurs de votre avenir</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.85rem;line-height:1.7;margin-bottom:1.5rem;max-width:280px">
+          Leader de la promotion immobilière en Afrique de l'Ouest depuis 1996. Plus de 10 000 familles accompagnées.
+        </p>
+        <div style="display:flex;gap:0.5rem">
+          <a href="https://web.facebook.com/cgeimmobilier" target="_blank" class="social-btn">f</a>
+          <a href="https://x.com/info_cgeimmob" target="_blank" class="social-btn">𝕏</a>
+          <a href="https://www.instagram.com/cgeimmobilier/" target="_blank" class="social-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@cgeimmobilier8106" target="_blank" class="social-btn">▶</a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <div style="font-weight:700;font-size:0.875rem;margin-bottom:1.25rem;color:white">Navigation</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <span class="footer-link" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})">Accueil</span>
+          <span class="footer-link" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">Logements</span>
+          <span class="footer-link" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Programmes</span>
+          <span class="footer-link" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">À propos</span>
+          <span class="footer-link" onclick="document.getElementById('simulator').scrollIntoView({behavior:'smooth'})">Simulateur</span>
+          <span class="footer-link" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</span>
+        </div>
+      </div>
+
+      <!-- Programmes -->
+      <div>
+        <div style="font-weight:700;font-size:0.875rem;margin-bottom:1.25rem;color:white">Programmes</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <span class="footer-link">Ville Nouvelle de Yennenga</span>
+          <span class="footer-link">Cité Baobab</span>
+          <span class="footer-link">La Tour CGE</span>
+          <span class="footer-link">Cité Jardin</span>
+          <span class="footer-link">Cité Bassinko</span>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <div style="font-weight:700;font-size:0.875rem;margin-bottom:1.25rem;color:white">Contact</div>
+        <div style="display:flex;flex-direction:column;gap:0.8rem">
+          <div style="display:flex;gap:0.6rem;align-items:flex-start">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span style="font-size:0.82rem;color:var(--text-muted);line-height:1.5">Avenue KWAME N'KRUMAH, 01BP1337 Ouagadougou</span>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+            <a href="tel:+22625300015" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none">+226 25 30 00 15</a>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contact@cgeimmobilier.com" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none">contact@cgeimmobilier.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div style="border-top:1px solid var(--dark-border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <p style="font-size:0.78rem;color:var(--text-muted)">
+        © 2026 CGE Immobilier. Tous droits réservés. — Groupe CGE depuis 1996
+      </p>
+      <div style="display:flex;gap:1.5rem">
+        <span class="footer-link" style="font-size:0.78rem">Mentions légales</span>
+        <span class="footer-link" style="font-size:0.78rem">Politique de confidentialité</span>
+        <span class="footer-link" style="font-size:0.78rem">FAQ</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROPERTY MODAL
+═══════════════════════════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay">
+  <div id="modal-content" class="modal-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOAST NOTIFICATION
+═══════════════════════════════════════════════════════════ -->
+<div id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-text">Message</span>
+</div>
+
+<!-- Back to top -->
+<button id="back-to-top" title="Retour en haut">
+  <svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- WhatsApp FAB -->
+<a class="whatsapp-fab" href="https://wa.me/22625300015?text=Bonjour%20CGE%20Immobilier%2C%20je%20suis%20intéressé(e)%20par%20vos%20biens%20immobiliers." target="_blank" title="Contacter sur WhatsApp" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.002 2.667C8.637 2.667 2.667 8.637 2.667 16c0 2.336.628 4.527 1.728 6.413L2.667 29.333l7.147-1.699C11.571 28.594 13.74 29.333 16.002 29.333c7.362 0 13.331-5.97 13.331-13.333S23.364 2.667 16.002 2.667zm0 24.267c-2.097 0-4.048-.604-5.704-1.648l-.41-.245-4.245 1.01.998-4.133-.27-.424A10.886 10.886 0 0 1 5.067 16c0-6.038 4.897-10.933 10.935-10.933S26.935 9.962 26.935 16s-4.895 10.934-10.933 10.934zm5.995-8.18c-.328-.164-1.94-.958-2.241-1.067-.3-.11-.52-.164-.738.164-.22.328-.848 1.067-.948 1.287s-.22.246-.548.082c-.328-.164-1.385-.51-2.64-1.626-.974-.87-1.632-1.944-1.823-2.272-.19-.328-.02-.505.145-.668.147-.148.328-.383.492-.574.163-.191.218-.328.327-.547.11-.22.056-.41-.027-.574-.082-.164-.738-1.78-1.011-2.44-.264-.634-.534-.547-.737-.557-.19-.009-.41-.01-.63-.01-.218 0-.573.082-.874.41-.3.328-1.148 1.12-1.148 2.734 0 1.614 1.175 3.173 1.338 3.392.164.22 2.31 3.525 5.6 4.942.783.337 1.393.538 1.869.69.785.25 1.5.215 2.065.13.63-.094 1.94-.793 2.214-1.559.274-.766.274-1.422.19-1.559-.08-.136-.3-.218-.627-.383z"/>
+  </svg>
+</a>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
